@@ -1,35 +1,53 @@
-Adventure Works is a sample database for Microsoft SQL Server 2008 to 2014. This is a documentation of this database created with Dataedo.
-Adventure Works database supports standard online transaction processing scenarios for a fictitious bicycle manufacturer - Adventure Works Cycles. Scenarios include Manufacturing, Sales, Purchasing, Product Management, Contact Management, and Human Resources.
+# AdventureWorks Sales Report (Power BI)
 
-In this Project I am focusing on Sales, Customer, Territory, Products, Category and Subcategory tables to create this Report. 
-Here are the steps:
-1.	Use Power Query:
-1.1.	Import Excel files.
-1.2.	Make data cleaning process.
-1.3.	Group and Aggregate data.
-1.4.	Merge Queries.
-1.5.	Append Queries.
-1.6.	Data Source Settings.
-1.7.	Append Files from a Folder.
-1.8.	Defining Hierarchies (Continent, country & region).
-1.9.	Create new rolling calendar table.
-1.10.	Create new columns.
+Sales, profit and returns of a bicycle company, from the executive view down to a single product.
 
-2.	Data Modeling:
-2.1.	Create Table Relationships.
-2.2.	Create Snowflake Schema.
-2.3.	Update Filter Flow.
+![Executive summary](images/executive-summary.png)
 
-3.	Use DAX:
-3.1.	Create Columns.
-3.2.	Create new (30) measures.
+## Pages
 
-4.	Creating Visuals:
-4.1.	Use page filter (by years 2016-2017).
-4.2.	Insert image (Adventure Works logo).
-4.3.	Use Slicer (Date Filter)
-4.4.	Use multiple visuals such as (Cards & KPIs, Text Cards, Metrix, Map, Tree Map, Line & Area Chart, Trend Line & Forecasts and Gauge Charts.
-4.5.	Add Drillthrough Filters.
-4.6.	Add Report Bookmarks.
-4.7.	Use What-If Parameters.
-4.8.	Manage & View Roles
+| Page | What it answers |
+|---|---|
+| **Exec Summary** | Monthly revenue, orders and returns against their goals, best products, and orders by category, subcategory and country |
+| **Product Detail** | Drill through from any product: this month against target, weekly profit with a forecast, weekly returns, and a price slider that shows the effect on profit |
+
+![Product detail](images/product-detail.png)
+
+## What the data shows
+
+January 2015 to June 2017:
+
+- **$24.9M revenue and $10.5M profit** from 25,164 orders and 17,416 customers.
+- **Bikes bring in 95% of revenue**, while accessories appear in the most orders (16,983).
+- **The United States ($7.9M) and Australia ($7.4M)** make up 62% of revenue.
+- **2.2% of units sold are returned.** Bikes have the highest rate, 3.1%.
+- **June 2017 revenue was $1.83M**, 3.3% above its goal. Orders were 0.9% below theirs.
+
+The report itself opens on 2016 and 2017.
+
+## How it is built
+
+- **Star schema**: sales and returns tables linked to calendar, customers, products, subcategories, categories and territories.
+- **30 DAX measures**: year to date, previous month, 10 and 90 day rolling totals, targets, return rate and adjusted price.
+- **What-if parameter** for the price, **drill through** to a product, and a **phone layout** for both pages.
+
+## Files
+
+| File | Content |
+|---|---|
+| `AdventureWorks_Report.pbix` | The report, with the data already loaded |
+| `AdventureWorks_Report.pdf` | Both pages, to view without Power BI |
+| `AdventureWorks_*.csv` | The lookup and returns tables |
+| `AdventureWorks-Storytelling.ppsx` | A slide show of the live report. It needs access to the published report |
+
+## Open it
+
+Download `AdventureWorks_Report.pbix` and open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free). It works right away with the data inside it. The yearly sales files are not in this repository, so the sales table cannot be refreshed from here.
+
+## About the data
+
+AdventureWorks is Microsoft's sample company. The data is fictional.
+## Author
+
+**Hussam Elkhawad**, Business Intelligence Consultant
+[LinkedIn](https://www.linkedin.com/in/hussam-elkhawad/) | [GitHub](https://github.com/HussamElkhawad)
